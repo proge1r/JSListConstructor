@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+    </script>
+
+    <style>
+        .addListBtn {
+            width: 200px;
+            height: 25px;
+            font-size: 17px;
+        }
+    </style>
+</head>
+<body>
+        <p>My List</p>
+        <hr>
+
+        <div id="area">
+            <ul id="list"></ul>
+
+            <form id="listActions">
+                <div>
+                    <input type="radio" id="add" name="action">
+                    <label for="add"> Add an element to the end of the list</label>
+                    <input type="text" id="addText" class="textForActionsList"><br>
+                </div>
+                <div>
+                    <input type="radio" id="insert" name="action">
+                    <label for="insert"> Insert an element from the list</label>
+                    <input type="text" id="insertText" class="textForActionsList"><br>
+                </div>
+                <div>
+                    <input type="radio" id="change" name="action">
+                    <label for="change"> Change the text of a list element</label>
+                    <input type="text" id="changeText" class="textForActionsList"><br>
+                </div>
+                <div>
+                    <input type="radio" id="addNested" name="action">
+                    <label for="addNested"> Add a nested list</label>
+                    <input type="text" id="nestedText" class="textForActionsList"><br>
+                </div>
+                <div>
+                    <input type="radio" id="remove" name="action"> Remove an element from the list №
+                    <label for="remove"></label>
+                    <input type="text" id="removeText" class="textForActionsList" min="1" style="width: 50px"><br>
+                </div>
+                <div>
+                    <input type="submit" id="addList" value="Add a new list" class="addListBtn">
+                </div>
+            </form>
+        </div>
+        
+
+        <script>
+// Работа с конструктором списка происходит по следующему принципу:
+//  При нажатии на кнопку «Добавить новый список» создаётся маркированный список с одним элементом.
+            const form = document.getElementById("listActions");
+            const area = document.getElementById("area");
+
+            form.addEventListener("submit", ()=> {
+                e.preventDefault();
+
+                const ul = document.createElement("ul");
+
+                const li = document.createElement("li");
+                li.textContent = "The first element of the list"
+
+                ul.appendChild(li);
+
+                area.appendChild(ul);
+            });
+
+// Для изменения текста элемента списка следует выбрать соответствующий
+// переключатель, ввести новый текст, после чего «кликнуть» на элементе
+// списка. 
+            const list = document.getElementById("list");
+            const changeInput = document.getElementById("changeText");
+            const changeRadio = document.getElementById("change");
+
+            list.addEventListener("click", (e) => {
+                if (e.target.tagName === "LI" && changeRadio.checked) {
+                    e.target.textContent = changeInput.value || e.target.textContent;
+                }
+            });
+
+//  Для добавления нового элемента в конец списка следует выбрать
+// соответствующий переключатель, ввести текст, после чего «кликнуть» на
+// любом элементе списка, расположенном на этом же уровне. 
+            const addRadio = document.getElementById("add");
+            const addInput = document.getElementById("addText");
+
+            list.addEventListener("click", (e)=> {
+                if (e.target.tagName === "LI" && addRadio.checked){
+                    const newLi = document.createElement("li");
+                    newLi.textContent = addInput.value || "New element";
+
+                    e.target.insertAdjacentElement("afterend", newLi);
+                }
+            });
+
+// Для вставки нового элемента списка в конкретную позицию следует
+// выбрать соответствующий переключатель, ввести текст, после чего
+// «кликнуть» на том элементе списка, перед которым нужно вставить новый
+// элемент.
+            const insertRadio = document.getElementById("insert");
+            const insertInput = document.getElementById("insertText");
+
+            list.addEventListener("click", (e) => {
+                if (e.target.tagName === "LI" && insertRadio.checked){
+                    const newLi = document.createElement('li');
+                    newLi.textContent = insertInput.value || "Inserted element";
+
+                    e.target.insertAdjacentElement("beforebegin", newLi);
+                }
+            });
+
+//  Для добавления вложенного списка следует выбрать соответствующий
+// переключатель, ввести текст, после чего «кликнуть» на том элементе
+// списка, для которого вложенный список будет дочерним. Следует
+// предотвращать попытку создания вложенного списка для элемента, у
+// которого уже имеется дочерний список.
+            const addNestedRadio = document.getElementById("addNested");
+            const addNestedInput = document.getElementById("nextedText");
+
+            if (e.target.querySelector("ul")){
+                alert("This element already has a nested list !@#!@#!@#")
+            }
+
+            list.addEventListener("click", (e) =>{
+                if (e.target.tagName === "LI" && addNestedRadio.checked){
+                    const nestedUl = document.createElement("ul")
+                    const nestedLi = document.createElement("li")
+
+                    nestedLi.textContent = addNestedInput.value || "Nested element";
+
+                    nestedUl.appendChild(nestedLi);
+                    e.target.appendChild(nestedUl);
+                }
+            });
+
+
+// *  Для удаления элемента списка следует выбрать соответствующий
+// переключатель,
+// * затем «кликнуть» на элементе списка, который нужно
+// удалить.
+// * при удалении элемента списка удаляются все
+// его дочерние элементы.
+            const removeRadio = document.getElementById('remove');
+
+            list.addEventListener("click", (e)=>{
+                if (e.target.tagName === "LI" && removeRadio.checked){
+                    e.target.remove();
+                }
+            });
+
+
+
+        </script>
+</body>
+</html>
+
+
+
+
+
